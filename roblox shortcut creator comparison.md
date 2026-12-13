@@ -1,4 +1,9 @@
-# Roblox Shortcut Creator - Final Comparison
+<small>last updated - December 13th 2026</small>
+
+<small>made by ChatGPT</small>
+
+---
+# Roblox Shortcut Creator - Comparison
 
 ## Overview
 
@@ -9,6 +14,10 @@ The comparison is focused on the original goal:
 > Create a Windows desktop shortcut that launches a specific Roblox experience directly through `roblox://placeId=...`, while making the process as easy as possible for a normal user.
 
 CLI-only and script-only projects were excluded from the final ranking, as requested.
+
+**Important platform update:** Roblox now documents a built-in **Add to Desktop** option on PC. Third-party tools are therefore no longer the only way to create a game shortcut. This comparison still evaluates the independent projects against one another, especially their search, icon, and customization workflows. See the official [Roblox Game Shortcuts help page](https://en.help.roblox.com/hc/en-us/articles/51308929492884-Game-Shortcuts.md).
+
+The scores are weighted averages of the six category scores shown for each project. The projects were reviewed from their supplied source archives and public GitHub pages; they were not all executed in a live Windows environment.
 
 ## Scoring criteria
 
@@ -29,7 +38,7 @@ The README criterion is deliberately weighted at 15% because documentation is an
 
 ## 1. 🥇 Yuvald12321/roblox_shortcut_creator
 
-**Score: 9.3/10**
+**Score: 9.5/10**
 
 GitHub: https://github.com/Yuvald12321/roblox_shortcut_creator
 
@@ -76,7 +85,7 @@ For the specific task of making Roblox games easily accessible from the Windows 
 
 # 2. 🥈 Sunesu/rlnk
 
-**Score: 8.7/10**
+**Score: 9.0/10**
 
 GitHub: https://github.com/Sunesu/rlnk
 
@@ -106,7 +115,7 @@ It is an Electron application and supports much more than ordinary Roblox deskto
 - Account management
 - Multiple shortcut types
 
-Its shortcut implementation supports both `.lnk` and `.url` files, and the project has dedicated code for shortcut creation and icons.
+The repository also includes dedicated code for shortcut creation and icon handling.
 
 ### Why it did not win
 
@@ -128,9 +137,61 @@ For the narrow problem this comparison is solving, RSC is more focused.
 
 ---
 
-# 3. 🥉 mbti0n/Roblox-Shortcut-Creator
+# 3. 🥉 vanivan69/Vel-Roblox-ShortCut-Creator
 
 **Score: 8.1/10**
+
+GitHub: https://github.com/vanivan69/Vel-Roblox-ShortCut-Creator
+
+### Scores
+
+| Criterion | Score |
+|---|---:|
+| User experience | 8.6/10 |
+| Functionality | 8.3/10 |
+| Code quality | 7.4/10 |
+| README / documentation | 7.5/10 |
+| UI quality | **9.2/10** |
+| Installation / distribution | 7.5/10 |
+
+### Why it ranked third
+
+Vel's Roblox SCC is a genuine Windows GUI application built with CustomTkinter. Its interface is visually more elaborate than most of the small utilities in this comparison.
+
+It provides:
+
+- Roblox game-title search through Roblox OmniSearch.
+- Autocomplete suggestions while typing, accepted with Tab.
+- Direct Place ID lookup.
+- A two-column results view with game names and downloaded game icons.
+- A Create Shortcut button on each result.
+- High-resolution icon downloads, converted to `.ico`.
+- Windows `.lnk` shortcut creation using the `roblox://placeid=...` protocol.
+
+The application uses asynchronous HTTP requests and integrates the event loop with Tkinter's scheduled callbacks, so network requests are not deliberately run as blocking calls on the UI path.
+
+### Weaknesses
+
+- It accepts a game title or Place ID, but does not parse a normal Roblox game URL. RSC supports URLs as well.
+- It does not offer a custom shortcut-name field or show creator information in the result cards.
+- The maximize button is present visually but has no command attached, so it currently does nothing.
+- The search URL is assembled directly from the query instead of URL-encoding it. Queries containing reserved URL characters may therefore behave incorrectly.
+- The async event-loop integration and repeated creation of short-lived HTTP sessions are more complicated than necessary, and the code has limited cleanup and error-recovery logic.
+- The supplied archive contains source code and a build script, not a prebuilt executable. Building requires Python dependencies and Nuitka.
+
+### README
+
+The README explains the main features, source installation, and how to build a standalone executable. It is clear and reasonably organized, but much shorter than RSC's documentation and does not provide a detailed user guide or screenshots.
+
+### Verdict
+
+A polished-looking and capable alternative. Its autocomplete and result-card interface make it more convenient than the simpler URL/ID-entry tools, but it is not as complete or as robust as RSC. It ranks third, narrowly ahead of mbti0n after applying the same weighted scoring formula.
+
+---
+
+# 4. mbti0n/Roblox-Shortcut-Creator
+
+**Score: 8.0/10**
 
 GitHub: https://github.com/mbti0n/Roblox-Shortcut-Creator
 
@@ -145,7 +206,7 @@ GitHub: https://github.com/mbti0n/Roblox-Shortcut-Creator
 | UI quality | 8.0/10 |
 | Installation / distribution | 6.5/10 |
 
-### Why it ranked third
+### Why it ranked fourth
 
 This is a legitimate GUI application rather than a command-line utility.
 
@@ -171,9 +232,9 @@ A good, simple GUI solution, but less complete and less convenient than RSC.
 
 ---
 
-# 4. 🟦 WhoTheFuckTookPetwa95/Roblox-Shortcut-Creator
+# 5. WhoTheFuckTookPetwa95/Roblox-Shortcut-Creator
 
-**Score: 6.9/10**
+**Score: 6.8/10**
 
 GitHub: https://github.com/WhoTheFuckTookPetwa95/Roblox-Shortcut-Creator
 
@@ -188,7 +249,7 @@ GitHub: https://github.com/WhoTheFuckTookPetwa95/Roblox-Shortcut-Creator
 | UI quality | 7.5/10 |
 | Installation / distribution | 8.0/10 |
 
-### Why it ranked fourth
+### Why it ranked fifth
 
 The project has a real Tkinter GUI with:
 
@@ -214,9 +275,9 @@ A perfectly reasonable small utility, but it solves less of the problem automati
 
 ---
 
-# 5. 🟨 math0171512/Roblox-game-shortcut-creator
+# 6. math0171512/Roblox-game-shortcut-creator
 
-**Score: 6.3/10**
+**Score: 6.0/10**
 
 GitHub: https://github.com/math0171512/Roblox-game-shortcut-creator
 
@@ -231,7 +292,7 @@ GitHub: https://github.com/math0171512/Roblox-game-shortcut-creator
 | UI quality | 6.5/10 |
 | Installation / distribution | 7.0/10 |
 
-### Why it ranked fifth
+### Why it ranked sixth
 
 The project does have a GUI and creates actual Roblox deep-link shortcuts.
 
@@ -259,9 +320,9 @@ Functional and straightforward, but substantially less polished.
 
 ---
 
-# 6. 🟥 RobloxToSteamLibrary
+# 7. RobloxToSteamLibrary
 
-**Score: 5.9/10**
+**Score: 5.7/10**
 
 GitHub: https://github.com/BloodyMach/RobloxToSteamLibrary
 
@@ -276,7 +337,7 @@ GitHub: https://github.com/BloodyMach/RobloxToSteamLibrary
 | UI quality | 5.5/10 |
 | Installation / distribution | 5.0/10 |
 
-### Why it ranked sixth
+### Why it ranked seventh
 
 This project does have a GUI, so it remains eligible for the comparison.
 
@@ -300,9 +361,11 @@ Interesting project, but not a particularly good match for the original use case
 
 The following projects were intentionally excluded because they are primarily CLI, Batch, PowerShell, or script-based solutions without a suitable GUI.
 
-## Paryx-games/roblox-shortcuts
+## Paryx-Labs/roblox-shortcuts
 
-GitHub: https://github.com/Paryx-games/roblox-shortcuts
+GitHub: https://github.com/Paryx-Labs/roblox-shortcuts
+
+The repository's current public page is under `Paryx-Labs`; its README still contains an older clone command using the `Paryx-games` owner.
 
 Technically impressive functionality, including batch creation, private servers, duplicate handling, retries, and shortcut updating.
 
@@ -340,13 +403,13 @@ Uses a Firefox-based workflow and extension.
 
 | Rank | Project | UX | Functionality | Code | README | UI | Install | Overall |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 🥇 | **RSC** | **9.7** | **9.5** | 9.0 | **9.5** | **9.3** | **9.5** | **9.3** |
-| 🥈 | **rlnk** | 8.7 | **10.0** | 9.2 | 8.8 | 8.5 | 8.5 | **8.7** |
-| 🥉 | **mbti0n** | 8.0 | 7.7 | 8.0 | 8.5 | 8.0 | 6.5 | **8.1** |
-| 4 | **Petwa95** | 7.0 | 6.2 | 6.0 | 8.5 | 7.5 | 8.0 | **6.9** |
-| 5 | **math0171512** | 6.0 | 6.5 | 5.5 | 4.5 | 6.5 | 7.0 | **6.3** |
-| 6 | **RobloxToSteamLibrary** | 5.0 | 6.5 | 7.0 | 7.0 | 5.5 | 5.0 | **5.9** |
-
+| 🥇 | **RSC** | **9.7** | **9.5** | 9.0 | **9.5** | **9.3** | **9.5** | **9.5** |
+| 🥈 | **rlnk** | 8.7 | **10.0** | 9.2 | 8.8 | 8.5 | 8.5 | **9.0** |
+| 🥉 | **Vel's Roblox SCC** | 8.6 | 8.3 | 7.4 | 7.5 | **9.2** | 7.5 | **8.1** |
+| 4 | **mbti0n** | 8.0 | 7.7 | 8.0 | 8.5 | 8.0 | 6.5 | **8.0** |
+| 5 | **Petwa95** | 7.0 | 6.2 | 6.0 | 8.5 | 7.5 | 8.0 | **6.8** |
+| 6 | **math0171512** | 6.0 | 6.5 | 5.5 | 4.5 | 6.5 | 7.0 | **6.0** |
+| 7 | **RobloxToSteamLibrary** | 5.0 | 6.5 | 7.0 | 7.0 | 5.5 | 5.0 | **5.7** |
 ---
 
 # Final conclusion
@@ -364,3 +427,17 @@ Many competing projects instead assume that the user already has all the informa
 RSC therefore behaves more like a small finished application and less like a shortcut-generation script.
 
 The ranking does not give RSC extra points for being authored by the person reading this document. The scoring is based only on the projects' observable UX, functionality, code, documentation, UI, and distribution characteristics.
+
+
+---
+
+# Verification notes and sources
+
+- **Vel's Roblox SCC:** reviewed the supplied source archive and the public [README](https://github.com/vanivan69/Vel-Roblox-ShortCut-Creator/blob/main/README.md) and [main.py](https://github.com/vanivan69/Vel-Roblox-ShortCut-Creator/blob/main/main.py). The implementation confirms title search, autocomplete, Place ID lookup, 256×256 icon retrieval, and `.lnk` creation.
+- **RSC:** reviewed the supplied source archive. Its current implementation creates a Windows `.url` Internet Shortcut, not a `.lnk` file; it includes game-name search, Place ID / Roblox URL parsing, a game preview, icon conversion, and shortcut creation.
+- **mbti0n, Petwa95, and math0171512:** their supplied source archives and READMEs were checked directly.
+- **rlnk:** its [GitHub README](https://github.com/Sunesu/rlnk) confirms the Electron GUI, game/private-server/user/job-ID/browser/last-place shortcut types, and account manager.
+- **RobloxToSteamLibrary:** its [GitHub page](https://github.com/BloodyMach/RobloxToSteamLibrary) identifies it as a fork of ImDarkTom/RobloxToDesktopShortcut adapted for Steam.
+- **Excluded projects:** checked the public GitHub pages for [Paryx-Labs/roblox-shortcuts](https://github.com/Paryx-Labs/roblox-shortcuts), [ImDarkTom/RobloxToDesktopShortcut](https://github.com/ImDarkTom/RobloxToDesktopShortcut), [xaizko/RobloxGameLauncher](https://github.com/xaizko/RobloxGameLauncher), and [MixeroTN/rbxShortcutLauncher](https://github.com/MixeroTN/rbxShortcutLauncher).
+
+The overall scores above were recalculated from the displayed category scores using the weights in the scoring table, then rounded to one decimal place. Scores remain evaluative judgments rather than objective measurements.
